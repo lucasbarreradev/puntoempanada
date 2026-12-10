@@ -947,15 +947,45 @@ footer {
 }
 
 .footer-brand {
-    font-family: 'Manrope', sans-serif;
-    font-size: 26px;
-    font-weight: 800;
-    color: var(--ink);
-    letter-spacing: -1.5px
+    display: block;
+    flex: none;
+    line-height: 0
+}
+
+.footer-brand img {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%
 }
 
 footer p {
-    margin-right: auto
+    margin: 0 auto 0 0
+}
+
+.footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none
+}
+
+.footer-actions a,
+.footer-actions button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink)
+}
+
+.footer-actions svg {
+    display: block;
+    width: 24px;
+    height: 24px
 }
 
 .text-button {
@@ -1482,6 +1512,7 @@ dialog p {
     }
 
     .local {
+        grid-template-columns: minmax(0, 1fr);
         gap: 25px;
         margin-top: 40px;
         padding-block: 30px
@@ -1496,16 +1527,19 @@ dialog p {
     }
 
     footer {
-        flex-wrap: wrap;
-        gap: 15px
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 10px
     }
 
     footer p {
-        font-size: 9px
+        font-size: 9px;
+        min-width: 0
     }
 
-    .footer-brand {
-        font-size: 23px
+    .footer-brand img {
+        width: 48px;
+        height: 48px
     }
 
     .field input,
@@ -1578,8 +1612,10 @@ dialog p {
 
 @media(max-width:560px) {
     .cheese-variant {
-        flex-wrap: wrap;
-        gap: 6px
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+        align-items: start
     }
 
     .cheese-variant>span {
@@ -1587,7 +1623,10 @@ dialog p {
     }
 
     .cheese-variant .stepper {
-        gap: 7px
+        width: 100%;
+        justify-content: space-between;
+        gap: 7px;
+        margin-left: 0
     }
 
     .cheese-variant .stepper button {

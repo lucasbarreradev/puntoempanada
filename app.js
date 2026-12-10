@@ -115,22 +115,18 @@
   $('#promo-to-empanadas')?.addEventListener('click',()=>openCategory('empanadas'));
   $('.nav-order')?.addEventListener('click',()=>{if($('#pedido').hidden)openCategory('empanadas');});
   // No nombres, direcciones, notas, URLs de WhatsApp ni medios de pago en Analytics.
-  let analyticsReady=false,consent=storage.get('punto-analytics-consent');
+  let analyticsReady=false;
+  let statisticsEnabled = storage.get('punto-analytics-consent') !== 'no';
   const validMeasurementId=/^G-[A-Z0-9]+$/.test(config.gaMeasurementId);
   function enableAnalytics(){
     if(!validMeasurementId||analyticsReady)return;
     window[`ga-disable-${config.gaMeasurementId}`]=false;
     window.dataLayer=window.dataLayer||[];
     window.gtag=function(){window.dataLayer.push(arguments);};
-    window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    window.gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     window.gtag('js',new Date());window.gtag('config',config.gaMeasurementId,{allow_google_signals:false,allow_ad_personalization_signals:false});
     const script=document.createElement('script');script.async=true;script.src=`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(config.gaMeasurementId)}`;document.head.append(script);analyticsReady=true;
   }
-  if(validMeasurementId){if(consent==='yes')enableAnalytics();else if(consent!=='no')$('#cookie-banner').hidden=false;}
-  $('#accept-analytics').addEventListener('click',()=>{consent='yes';storage.set('punto-analytics-consent','yes');enableAnalytics();$('#cookie-banner').hidden=true;});
-  $('#reject-analytics').addEventListener('click',()=>{consent='no';storage.set('punto-analytics-consent','no');$('#cookie-banner').hidden=true;});
-  $('#privacy-open').addEventListener('click',()=>$('#privacy-dialog').showModal());$('#privacy-close').addEventListener('click',()=>$('#privacy-dialog').close());
-  $('#revoke-analytics').addEventListener('click',()=>{consent='no';storage.set('punto-analytics-consent','no');window[`ga-disable-${config.gaMeasurementId}`]=true;if(window.gtag)window.gtag('consent','update',{analytics_storage:'denied'});document.cookie.split(';').forEach(cookie=>{const name=cookie.split('=')[0].trim();if(/^_ga($|_)/.test(name)){const hosts=location.hostname.split('.');document.cookie=`${name}=; Max-Age=0; path=/`;for(let i=0;i<hosts.length-1;i++)document.cookie=`${name}=; Max-Age=0; path=/; domain=.${hosts.slice(i).join('.')}`;}});$('#cookie-banner').hidden=true;$('#privacy-status').textContent='Estadísticas desactivadas en este navegador.';});
   form.addEventListener('submit',event=>{
     event.preventDefault();if(sending)return;
     const current=order(),customer={name:form.elements.customer.value.trim(),address:form.elements.address.value.trim(),payment:form.elements.payment.value,notes:form.elements.notes.value.trim(),delivery};
@@ -140,15 +136,35 @@
     const duplicate=lastSubmission?.signature===signature;
     const id=duplicate?lastSubmission.id:`PE-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2,6).toUpperCase()}`;
     const url=`https://wa.me/${config.whatsapp}?text=${encodeURIComponent(message(current,customer,config))}`;
-    // Abrir durante el gesto del usuario evita bloqueos por callbacks de Analytics.
-    const popup=window.open('about:blank','_blank');if(popup)popup.opener=null;
     sending=true;render();let navigated=false;
-    const go=()=>{if(navigated)return;navigated=true;try{if(popup&&!popup.closed)popup.location.replace(url);else window.location.assign(url);}catch{window.location.assign(url);}$('#send-status').textContent='Tu pedido está listo en WhatsApp. Recordá enviar el mensaje; el local confirma disponibilidad y entrega.';setTimeout(()=>{sending=false;render();},1800);};
-    if(!duplicate&&analyticsReady&&consent==='yes'){
+    const go=()=>{if(navigated)return;navigated=true;window.location.assign(url);$('#send-status').textContent='Tu pedido está listo en WhatsApp. Recordá enviar el mensaje; el local confirma disponibilidad y entrega.';setTimeout(()=>{sending=false;render();},1800);};
+    if(!duplicate && analyticsReady && statisticsEnabled){
       window.gtag('event','generate_lead',{currency:'ARS',value:current.total,order_id:id,shipping:current.shipping,empanada_quantity:current.empanadas,pizza_quantity:current.items.filter(p=>p.category==='pizza').reduce((n,p)=>n+p.quantity,0),beverage_quantity:current.items.filter(p=>p.category==='bebida').reduce((n,p)=>n+p.quantity,0),promotion_quantity:current.items.filter(p=>p.category==='promotion').reduce((n,p)=>n+p.quantity,0),promotion:current.mode,delivery_type:delivery,lead_source:'whatsapp',event_callback:go,event_timeout:800});
       setTimeout(go,1000);
     }else go();
     lastSubmission={signature,id};
   });
   render();
+  const dialog = $('#privacy-dialog');
+  $('#privacy-open')?.addEventListener('click', () => dialog?.showModal());
+  $('#privacy-close')?.addEventListener('click', () => dialog?.close());
+
+  if (statisticsEnabled) enableAnalytics();
+  $('#revoke-analytics')?.addEventListener('click', () => {
+    statisticsEnabled = false;
+    storage.set('punto-analytics-consent', 'no');
+    window[`ga-disable-${config.gaMeasurementId}`] = true;
+    window.gtag?.('consent', 'update', {analytics_storage:'denied'});
+    const hosts = location.hostname.split('.');
+    for (const cookie of document.cookie.split(';')) {
+      const name = cookie.split('=')[0].trim();
+      if (!/^_ga($|_)/.test(name)) continue;
+      document.cookie = `${name}=; Max-Age=0; path=/`;
+      for (let i = 0; i < hosts.length - 1; i++) {
+        document.cookie = `${name}=; Max-Age=0; path=/; domain=.${hosts.slice(i).join('.')}`;
+      }
+    }
+    const status = $('#privacy-status');
+    if (status) status.textContent = 'Estadísticas desactivadas en este navegador.';
+  });
 })();

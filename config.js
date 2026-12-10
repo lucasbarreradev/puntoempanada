@@ -1,6 +1,6 @@
 window.PUNTO_CONFIG = Object.freeze({
   // Pegá acá el ID del flujo web de Google Analytics 4 (por ejemplo G-XXXXXXXXXX).
-  gaMeasurementId: '',
+  gaMeasurementId: 'G-8MY0C1L8SX',
   whatsapp: '5493537607178',
   unitPrice: 2500,
   halfComboPrice: 15000,
