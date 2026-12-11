@@ -51,6 +51,7 @@
     const current=order();
     products.forEach(p=>{const item=$(`#product-${p.id}`),variants=variantsFor(p);if(!item)return;item.classList.toggle('selected',variants.some(variant=>cart[variant.cartKey].quantity>0));variants.forEach(variant=>{const quantity=cart[variant.cartKey].quantity,minus=item.querySelector(`[data-product="${variant.cartKey}"][data-change="-1"]`),plus=item.querySelector(`[data-product="${variant.cartKey}"][data-change="1"]`);if(!minus||!plus)return;minus.closest('.stepper').querySelector('output').value=quantity;minus.disabled=!quantity;plus.disabled=quantity>=120;});});
     $$('[name="promo"]').forEach(input=>{input.checked=input.value===promo;});
+    $('#promo-clear').hidden=promo==='units';
     const target=current.promoTarget, missing=Math.max(0,target-current.empanadas), completed=current.mode==='half'?current.halfDozens:current.dozens;
     $('#promo-progress').textContent=current.empanadas<target?`${current.empanadas} de ${target} empanadas · ${missing===1?'falta 1':'faltan '+missing} para completar ${target===6?'la media docena':'una docena'}`:`${current.empanadas} empanadas · ${completed} ${target===6?(completed===1?'media docena aplicada':'medias docenas aplicadas'):(completed===1?'docena aplicada':'docenas aplicadas')}${current.mode==='combo'?' con Pritty':current.mode==='half'?' con Coca-Cola 600 ml':' a $25.000'}`;
     $('#progress-fill').style.width=`${Math.min(100,current.empanadas/target*100)}%`;
@@ -86,6 +87,7 @@
   });
   $('#clear-cart').addEventListener('click', () => {
     Object.values(cart).forEach(item => { item.quantity = 0; });
+    promo = 'units';
     lastSubmission = null;
     $('#form-error').hidden = true;
     $('#form-error').textContent = '';
@@ -113,6 +115,7 @@
     animateReveal($('#category-home'));
   });
   $('#promo-to-empanadas')?.addEventListener('click',()=>openCategory('empanadas'));
+  $('#promo-clear')?.addEventListener('click',()=>{promo='units';render();});
   $('.nav-order')?.addEventListener('click',()=>{if($('#pedido').hidden)openCategory('empanadas');});
   // No nombres, direcciones, notas, URLs de WhatsApp ni medios de pago en Analytics.
   let analyticsReady=false;

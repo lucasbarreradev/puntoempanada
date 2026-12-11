@@ -2,24 +2,24 @@
 (function (root) {
   'use strict';
   const products = [
-    {id:'matambre',name:'Matambre',description:'Huevo duro y verdeo',ingredients:'Matambre, apio, cebolla, ajo, laurel, sal, pimienta en grano, verduras cocidas en grasa vacuna, huevo y verdeo.',category:'empanada'},
-    {id:'dulce',name:'Dulce',description:'Pasa de uva',category:'empanada'},
-    {id:'osobuco',name:'Osobuco',description:'Verduras, huevo y verdeo',ingredients:'Osobuco, vino tinto, caldo, verduras cocidas, huevo y verdeo.',category:'empanada'},
-    {id:'vacio',name:'Vacío',description:'Verduras, huevo y verdeo · queso opcional',ingredients:'Vacío, caldo, verduras cocidas, huevo y verdeo. Queso opcional.',category:'empanada',cheese:true},
-    {id:'bondiola',name:'Bondiola',description:'Verduras, huevo y verdeo · queso opcional',ingredients:'Bondiola, cerveza negra, caldo, verduras cocidas, huevo y verdeo. Queso opcional.',category:'empanada',cheese:true},
+    {id:'matambre',name:'Matambre',ingredients:'Matambre, cebolla, morrón, zanahoria y verdeo.',category:'empanada'},
+    {id:'dulce',name:'Dulces',ingredients:'Carne molida, cebolla, morrón, pasas de uva, aceitunas y huevo.',category:'empanada'},
+    {id:'osobuco',name:'Osobuco',ingredients:'Osobuco, cebolla, morrón, zanahoria y vino.',category:'empanada'},
+    {id:'vacio',name:'Vacío',ingredients:'Vacío, morrón, cebolla, zanahoria, ajo y vino. Queso opcional.',category:'empanada',cheese:true},
+    {id:'bondiola',name:'Bondiola',ingredients:'Bondiola de cerdo, morrón, cebolla, zanahoria y cerveza negra. Queso opcional.',category:'empanada',cheese:true},
     {id:'verdura',name:'Verdura',description:'Acelga o espinaca, salsa blanca y queso',ingredients:'Acelga o espinaca, manteca, cebolla, morrón, harina, leche y queso cremoso.',category:'empanada'},
-    {id:'saltena',name:'Salteñas',description:'Carne, papa, huevo y verdeo',ingredients:'Carne de nalga o lomo, papa hervida, verduras cocidas en grasa vacuna, comino, huevo y verdeo.',category:'empanada'},
-    {id:'salada',name:'Saladas',description:'Huevo y verdeo',category:'empanada'},
-    {id:'picante',name:'Picantes',description:'Verdeo',category:'empanada'},
-    {id:'pollo',name:'Pollo',description:'Huevo, verdeo y salsa blanca',ingredients:'Pechuga de pollo, laurel, sal, pimienta en grano, huevo, verdeo y salsa blanca.',category:'empanada'},
-    {id:'choclo',name:'Choclo',description:'Salsa blanca y verdeo',ingredients:'Choclo, manteca, cebolla, verdeo, harina, leche y queso cremoso.',category:'empanada'},
-    {id:'roquefort',name:'Roquefort',description:'Salsa blanca',category:'empanada'},
-    {id:'calabaza',name:'Calabaza',description:'Calabaza',category:'empanada'},
-    {id:'capresse',name:'Capresse',description:'Capresse',category:'empanada'},
+    {id:'saltena',name:'Salteñas',ingredients:'Carne cortada a cuchillo, cebolla, morrón, papa, huevo y verdeo.',category:'empanada'},
+    {id:'salada',name:'Saladas',ingredients:'Carne molida, cebolla, morrón, huevo y aceitunas.',category:'empanada'},
+    {id:'picante',name:'Picantes',ingredients:'Carne molida, cebolla, morrón, ají y ajo.',category:'empanada'},
+    {id:'pollo',name:'Pollo',ingredients:'Pollo, cebolla, morrón y verdeo.',category:'empanada'},
+    {id:'choclo',name:'Choclo',ingredients:'Choclo, morrón, cebolla y salsa blanca.',category:'empanada'},
+    {id:'roquefort',name:'Roquefort',ingredients:'Roquefort y queso muzzarella.',category:'empanada'},
+    {id:'capresse',name:'Capresse',ingredients:'Albahaca, tomate cherry, ajo y queso.',category:'empanada'},
     {id:'jamon-queso',name:'Jamón y queso',description:'Jamón y queso',category:'empanada'},
-    {id:'empanada-cuatro-quesos',name:'4 quesos',description:'Cuatro quesos',category:'empanada'},
-    {id:'chorizo-pomarola',name:'Chorizo a la pomarola',description:'Chorizo a la pomarola',category:'empanada'},
-    {id:'cheeseburger',name:'Cheeseburger',description:'Cheeseburger',category:'empanada'},
+    {id:'empanada-cuatro-quesos',name:'4 quesos',ingredients:'Queso sardo, muzzarella, roquefort y queso cremoso.',category:'empanada'},
+    {id:'chorizo-pomarola',name:'Chorizo a la pomarola',ingredients:'Chorizo, cebolla, morrón, zanahoria y puré de tomate.',category:'empanada'},
+    {id:'cheeseburger',name:'Cheeseburger',ingredients:'Carne molida, cebolla, bacon y cheddar.',category:'empanada'},
+    {id:'arabe',name:'Árabe',ingredients:'Carne molida, morrón, cebolla, limón y puré de tomate.',category:'empanada'},
     {id:'muzza',name:'Muzzarella',ingredients:'Muzzarella y orégano.',category:'pizza',price:10000},
     {id:'napolitana',name:'Napolitana',ingredients:'Muzzarella, tomate y ajo.',category:'pizza',price:14000},
     {id:'especial',name:'Especial',ingredients:'Muzzarella, jamón y huevo.',category:'pizza',price:14000},
@@ -45,7 +45,8 @@
     {id:'sprite-1500',name:'Sprite 1,5 L',description:'Botella de 1,5 L',image:'assets/sprite-1500.png',category:'bebida',price:5000},
     {id:'sprite-2500',name:'Sprite 2,5 L',description:'Botella de 2,5 L',image:'assets/sprite-2500.png',category:'bebida',price:6800},
     {id:'sprite-retornable-2000',name:'Sprite retornable 2 L',description:'Botella retornable de 2 L',image:'assets/sprite-retornable-2000.png',category:'bebida',price:4900},
-    {id:'promo-pizzas-coca',name:'2 pizzas + Coca-Cola 2,5 L',description:'1 pizza Muzzarella + 1 pizza Especial + 1 Coca-Cola de 2,5 L.',category:'promotion',price:28000}
+    {id:'promo-pizzas-coca',name:'2 pizzas + Coca-Cola 2,5 L',description:'1 pizza Muzzarella + 1 pizza Especial + 1 Coca-Cola de 2,5 L.',category:'promotion',price:28000},
+    {id:'promo-pizzas-sprite',name:'2 pizzas + Sprite 1,5 L',description:'1 pizza Muzzarella + 1 pizza Especial + 1 Sprite de 1,5 L.',image:'assets/promo-pizzas-sprite.jpg',category:'promotion',price:28000}
   ];
   const money = value => new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(value);
   function calculate(cart, promo, delivery, config) {
@@ -73,7 +74,7 @@
       if(order.halfDozens) lines.push(`${order.halfDozens} × Media docena + Coca-Cola 600 ml: ${money(order.halfDozens*config.halfComboPrice)}`);
       if(order.dozens) lines.push(`${order.dozens} × ${order.mode==='combo'?'Docena + Pritty de 2,25 L':'Docena de empanadas'}: ${money(order.dozens*(order.mode==='combo'?config.comboPrice:config.dozenPrice))}`);
       if(order.extras) lines.push(`${order.extras} unidades a ${money(config.unitPrice)}: ${money(order.extras*config.unitPrice)}`);
-      lines.push(`Subtotal empanadas${order.mode==='combo'?' + bebida':''}: ${money(order.empanadaTotal)}`,'');}
+      lines.push(`Subtotal empanadas${order.mode==='combo'||order.mode==='half'?' + bebida':''}: ${money(order.empanadaTotal)}`,'');}
     if(order.pizzas){lines.push('*PIZZAS*');order.items.filter(p=>p.category==='pizza').forEach(p=>lines.push(`• ${p.quantity} × ${p.name}: ${money(p.quantity*p.price)}`));lines.push('');}
     if(order.beverages){lines.push('*BEBIDAS*');order.items.filter(p=>p.category==='bebida').forEach(p=>lines.push(`• ${p.quantity} × ${p.name}: ${money(p.quantity*p.price)}`));lines.push('');}
     if(order.promotions){lines.push('*PROMOCIONES*');order.items.filter(p=>p.category==='promotion').forEach(p=>{lines.push(`• ${p.quantity} × ${p.name}: ${money(p.quantity*p.price)}`);lines.push(`  ${p.description}`);});lines.push('');}

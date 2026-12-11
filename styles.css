@@ -628,12 +628,22 @@ h2 {
 }
 
 .promo-options input {
-    accent-color: var(--orange)
+    accent-color: var(--orange);
+    flex: none
+}
+
+.promo-options img {
+    width: 76px;
+    height: 108px;
+    flex: none;
+    object-fit: contain;
+    border-radius: 4px
 }
 
 .promo-options span {
     font-size: 12px;
-    font-weight: 600
+    font-weight: 600;
+    min-width: 0
 }
 
 .promo-options small {
@@ -655,6 +665,17 @@ h2 {
 .promo .promo-foot {
     font-size: 10px;
     margin-bottom: 0
+}
+
+.promo-clear {
+    margin-top: 12px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font-size: 12px;
+    text-decoration: underline;
+    text-underline-offset: 3px
 }
 
 .cart {
@@ -1499,7 +1520,8 @@ dialog p {
         display: none
     }
 
-    .product.pizza .product-bottom>span {
+    .product.pizza .product-bottom>span,
+    .product.promotion .product-bottom>span {
         display: block
     }
 
@@ -1762,10 +1784,43 @@ dialog p {
 .promotion-grid .product {
     min-height: 0;
 }
+.promotion-heading {
+    margin: 28px 0 12px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 20px;
+}
+.promotion-grid .product.has-image {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    column-gap: 18px;
+    align-items: start;
+}
+.promotion-grid .product-media {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    width: 100%;
+    height: 200px;
+    aspect-ratio: auto;
+    margin: 0;
+}
+.promotion-grid .product-media img {
+    padding: 0;
+}
+.promotion-grid .product-title,
+.promotion-grid .product p,
+.promotion-grid .product-bottom {
+    grid-column: 2;
+}
+.promotion-grid .product-bottom {
+    align-self: end;
+}
 .promo-next { margin-top: 18px }
 @media (max-width: 560px) {
     .category-grid { gap: 10px }
     .category-card { aspect-ratio: 1.65; min-height: 6rem; padding: .55rem; border-radius: 10px }
+    .promo-options img { width: 62px; height: 88px }
+    .promotion-grid .product.has-image { grid-template-columns: 96px minmax(0, 1fr); column-gap: 12px }
+    .promotion-grid .product-media { height: 140px }
 }
 
 .menu-intro, .product-bottom > span, .cheese-variant > span,

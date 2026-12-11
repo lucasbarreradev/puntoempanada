@@ -9,10 +9,10 @@
     content="Pedí tus empanadas y pizzas favoritas en Punto Empanadas, Bell Ville. Combiná gustos, elegí retiro o envío y mandá tu pedido por WhatsApp.">
   <title>Punto Empanadas · Tu pedido, al punto.</title>
   <link rel="icon" href="assets/logo.png">
-  <link rel="stylesheet" href="styles.css?v=20261209-mobile">
+  <link rel="stylesheet" href="styles.css?v=20261210-promos">
   <script src="config.js?v=20261126-ga4" defer></script>
-  <script src="order.js?v=20261124" defer></script>
-  <script src="app.js?v=20261209-whatsapp" defer></script>
+  <script src="order.js?v=20261210-promos" defer></script>
+  <script src="app.js?v=20261210-promos" defer></script>
 </head>
 <body>
   <svg class="icon-definitions" width="0" height="0" aria-hidden="true" focusable="false">
@@ -84,16 +84,20 @@
         </div>
         <div id="panel-promociones" class="category-panel" hidden>
           <section class="promo" aria-labelledby="promo-title">
-            <div class="promo-top"><span class="promo-icon" aria-hidden="true">✳</span><div><p class="eyebrow">JUNTOS ES MEJOR</p><h3 id="promo-title">Elegí tu promo. Completá las 12.</h3></div></div>
-            <p>Elegí una promo y combiná tus gustos. Podés pedir cuando sumes al menos 12 empanadas.</p>
+            <div class="promo-top"><span class="promo-icon" aria-hidden="true">✳</span><div><p class="eyebrow">JUNTOS ES MEJOR</p><h3 id="promo-title">Promos de empanadas</h3></div></div>
+            <p>Combiná cualquier gusto: 6 empanadas para la promo con Coca-Cola o 12 para la de Pritty.</p>
             <div id="promo-progress" class="promo-progress" role="status"></div><div class="progress-track"><div id="progress-fill"></div></div>
             <fieldset class="promo-options"><legend class="sr-only">Precio de las empanadas</legend>
-              <label><input type="radio" name="promo" value="dozen"><span>La docena<small>$25.000 · cualquier gusto</small></span></label>
-              <label><input type="radio" name="promo" value="combo"><span>Docena + Pritty <b>EL COMBO</b><small>$28.000 · Pritty de 2,25 L</small></span></label>
+              <label><input type="radio" name="promo" value="combo"><img src="assets/promo-docena-pritty.jpg" alt="" loading="lazy"><span>Docena + Pritty <b>EL COMBO</b><small>$28.000 · Pritty de 2,25 L</small></span></label>
+              <label><input type="radio" name="promo" value="half"><img src="assets/promo-media-docena-coca.jpg" alt="" loading="lazy"><span>Media docena + Coca-Cola <b>EL COMBO</b><small>$15.000 · Coca-Cola de 600 ml</small></span></label>
+              <label><input type="radio" name="promo" value="dozen"><span>Solo la docena<small>$25.000 · cualquier gusto</small></span></label>
             </fieldset>
-            <p class="promo-foot">Cada 12 empanadas se cobra automáticamente una docena a $25.000. dLas sobrantes cuestan $2.500 cada una.</p>
+            <button type="button" id="promo-clear" class="promo-clear" hidden>Quitar promo seleccionada</button>
+            <p class="promo-foot">Sin combo, cada 12 empanadas se cobran a $25.000. Las sobrantes cuestan $2.500 cada una.</p>
           </section>
           <button type="button" id="promo-to-empanadas" class="button dark promo-next">Elegir empanadas <span aria-hidden="true">↗</span></button>
+          <h3 class="promotion-heading">Promos de pizzas</h3>
+          <div id="promotion-list" class="product-grid promotion-grid"></div>
         </div>
         </div>
       </section>
