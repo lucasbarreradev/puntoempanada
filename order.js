@@ -45,7 +45,6 @@
     {id:'sprite-1500',name:'Sprite 1,5 L',description:'Botella de 1,5 L',image:'assets/sprite-1500.png',category:'bebida',price:5000},
     {id:'sprite-2500',name:'Sprite 2,5 L',description:'Botella de 2,5 L',image:'assets/sprite-2500.png',category:'bebida',price:6800},
     {id:'sprite-retornable-2000',name:'Sprite retornable 2 L',description:'Botella retornable de 2 L',image:'assets/sprite-retornable-2000.png',category:'bebida',price:4900},
-    {id:'promo-pizzas-coca',name:'2 pizzas + Coca-Cola 2,5 L',description:'1 pizza Muzzarella + 1 pizza Especial + 1 Coca-Cola de 2,5 L.',category:'promotion',price:28000},
     {id:'promo-pizzas-sprite',name:'2 pizzas + Sprite 1,5 L',description:'1 pizza Muzzarella + 1 pizza Especial + 1 Sprite de 1,5 L.',image:'assets/promo-pizzas-sprite.jpg',category:'promotion',price:28000}
   ];
   const money = value => new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(value);
