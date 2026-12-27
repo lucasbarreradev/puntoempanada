@@ -9,10 +9,10 @@
     content="Pedí tus empanadas y pizzas favoritas en Punto Empanadas, Bell Ville. Combiná gustos, elegí retiro o envío y mandá tu pedido por WhatsApp.">
   <title>Punto Empanadas · Tu pedido, al punto.</title>
   <link rel="icon" href="assets/logo.png">
-  <link rel="stylesheet" href="styles.css?v=precios-20261226">
+  <link rel="stylesheet" href="styles.css?v=avisos-20261226">
 <script src="config.js?v=precios-20261226" defer></script>
 <script src="order.js?v=precios-20261226" defer></script>
-<script src="app.js?v=precios-20261226" defer></script>
+<script src="app.js?v=avisos-20261226" defer></script>
 </head>
 <body>
   <svg class="icon-definitions" width="0" height="0" aria-hidden="true" focusable="false">
@@ -64,8 +64,13 @@
           <h2 id="category-title" class="category-title" tabindex="-1">Empanadas</h2>
         <div id="panel-empanadas" class="category-panel">
           <div class="menu-intro">
-            <p>Comunes $2.500 · Osobuco, Matambre, Vacío, Bondiola y Salteñas $3.000.</p><strong>Desde $2.500 <span>/ unidad</span></strong>
+            <p>Combiná los gustos que quieras.</p><strong>Desde $2.500 <span>/ unidad</span></strong>
           </div>
+          <div class="empanada-legend" aria-label="Tipos de empanadas">
+            <span><span class="empanada-type common">Común</span> $2.500</span>
+            <span><span class="empanada-type special">Especial</span> $3.000</span>
+          </div>
+          <p id="empanada-promo-note" class="promo-common-notice" hidden></p>
           <div id="empanada-list" class="product-grid"></div>
 
         </div>
@@ -114,6 +119,7 @@
     </span>
   </label>
 </fieldset>
+            <p id="promo-selection-note" class="promo-common-notice" role="status" hidden></p>
             <button type="button" id="promo-clear" class="promo-clear" hidden>Quitar promo seleccionada</button>
             <p class="promo-foot">Aplicamos el mejor precio disponible: media docena de gustos comunes $13.000, docena común $25.000 o docena con gustos especiales $30.000. Las sobrantes cuestan $2.500 o $3.000 según el gusto.</p>
           </section>

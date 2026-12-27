@@ -52,6 +52,10 @@
     variants.forEach(variant => { cart[variant.cartKey] = { quantity: 0 }; });
     const article = document.createElement('article'); article.className = `product ${p.category}${p.image ? ' has-image' : ''}`; article.id = `product-${p.id}`;
     const mark = p.category === 'pizza' ? 'P' : p.category === 'bebida' ? 'B' : p.category === 'promotion' ? '★' : String(++empanadaNumber).padStart(2, '0');
+    const isPremium = p.category === 'empanada' && p.price === config.premiumUnitPrice;
+    const typeBadge = p.category === 'empanada'
+      ? `<span class="empanada-type ${isPremium ? 'special' : 'common'}">${isPremium ? 'Especial' : 'Común'}</span>`
+      : '';
     article.innerHTML = `
   ${p.image ? `<div class="product-media">
     <img src="${escape(p.image)}?v=normalizadas-2"
@@ -59,7 +63,7 @@
   </div>` : ''}
   <div class="product-title">
     <span class="product-mark" aria-hidden="true">${mark}</span>
-    <h3>${escape(p.name)}</h3>
+    <div class="product-heading"><h3>${escape(p.name)}</h3>${typeBadge}</div>
   </div>
   <p class="${p.ingredients ? 'ingredient-copy' : ''}">
     ${escape(p.ingredients || p.description || 'Producto para compartir')}
@@ -87,6 +91,15 @@
     products.forEach(p => { const item = $(`#product-${p.id}`), variants = variantsFor(p); if (!item) return; item.classList.toggle('selected', variants.some(variant => cart[variant.cartKey].quantity > 0)); variants.forEach(variant => { const quantity = cart[variant.cartKey].quantity, minus = item.querySelector(`[data-product="${variant.cartKey}"][data-change="-1"]`), plus = item.querySelector(`[data-product="${variant.cartKey}"][data-change="1"]`); if (!minus || !plus) return; minus.closest('.stepper').querySelector('output').value = quantity; minus.disabled = !quantity; plus.disabled = quantity >= 120; }); });
     $$('[name="promo"]').forEach(input => { input.checked = input.value === promo; });
     $('#promo-clear').hidden = promo === 'units';
+    const commonPromoNote = promo === 'half'
+      ? 'La promo de media docena solo aplica a empanadas con la etiqueta «Común». Los gustos especiales se cobran aparte.'
+      : promo === 'dozen'
+        ? 'La promo de docena de $25.000 solo aplica a empanadas con la etiqueta «Común». Los gustos especiales se cobran aparte.'
+        : '';
+    [$('#promo-selection-note'), $('#empanada-promo-note')].forEach(note => {
+      note.hidden = !commonPromoNote;
+      note.textContent = commonPromoNote;
+    });
     const target = current.promoTarget;
     const progressCount = promo === 'half' || promo === 'dozen' ? current.standardEmpanadas : current.empanadas;
     const missing = Math.max(0, target - progressCount);
@@ -102,7 +115,7 @@
         : `${current.empanadas} empanadas · ${applied || 'precio por unidad'}`;
     $('#progress-fill').style.width = `${Math.min(100, progressCount / target * 100)}%`;
     $('#nav-count').textContent = current.quantity; $('#cart-count').textContent = `${current.quantity} ${current.quantity === 1 ? 'producto' : 'productos'}`;
-    $('#cart-items').innerHTML = current.items.length ? current.items.map(p => `<div class="cart-row"><div><strong>${escape(p.name)}${p.category === 'pizza' ? ' · pizza' : p.category === 'bebida' ? ' · bebida' : p.category === 'promotion' ? ' · promo' : ''}</strong><small>${p.category === 'empanada' ? 'Empanada · ' + money(p.price || config.unitPrice) + ' por unidad' : p.category === 'promotion' ? escape(p.description) : money(p.price) + ' cada una'}</small></div>${stepper(p, p.quantity, ' en tu pedido')}</div>`).join('') : '<div class="empty-cart"><div class="empty-icon" aria-hidden="true">＋</div><h3>Acá empieza un buen plan.</h3><p>Sumá tus favoritos del menú<br>y armá algo rico.</p></div>';
+    $('#cart-items').innerHTML = current.items.length ? current.items.map(p => `<div class="cart-row"><div><strong>${escape(p.name)}${p.category === 'pizza' ? ' · pizza' : p.category === 'bebida' ? ' · bebida' : p.category === 'promotion' ? ' · promo' : ''}</strong><small>${p.category === 'empanada' ? (p.price === config.premiumUnitPrice ? 'Especial' : 'Común') + ' · ' + money(p.price || config.unitPrice) + ' por unidad' : p.category === 'promotion' ? escape(p.description) : money(p.price) + ' cada una'}</small></div>${stepper(p, p.quantity, ' en tu pedido')}</div>`).join('') : '<div class="empty-cart"><div class="empty-icon" aria-hidden="true">＋</div><h3>Acá empieza un buen plan.</h3><p>Sumá tus favoritos del menú<br>y armá algo rico.</p></div>';
     $('#cart-totals').hidden = !current.items.length;
     $('#clear-cart').disabled = !current.items.length || sending;
     const line = (label, value, extra = '') => `<div class="total-line ${extra}"><span>${label}</span><span>${value}</span></div>`;
