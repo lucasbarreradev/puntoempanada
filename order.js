@@ -2,13 +2,13 @@
 (function (root) {
   'use strict';
   const products = [
-    { id: 'matambre', name: 'Matambre', ingredients: 'Matambre, cebolla, morrón, zanahoria y verdeo.', category: 'empanada' },
+    { id: 'matambre', name: 'Matambre', ingredients: 'Matambre, cebolla, morrón, zanahoria y verdeo.', category: 'empanada', price: 3000 },
     { id: 'dulce', name: 'Dulces', ingredients: 'Carne molida, cebolla, morrón, pasas de uva, aceitunas y huevo.', category: 'empanada' },
-    { id: 'osobuco', name: 'Osobuco', ingredients: 'Osobuco, cebolla, morrón, zanahoria y vino.', category: 'empanada' },
-    { id: 'vacio', name: 'Vacío', ingredients: 'Vacío, morrón, cebolla, zanahoria, ajo y vino.', category: 'empanada' },
-    { id: 'bondiola', name: 'Bondiola', ingredients: 'Bondiola de cerdo, morrón, cebolla, zanahoria y cerveza negra.', category: 'empanada' },
+    { id: 'osobuco', name: 'Osobuco', ingredients: 'Osobuco, cebolla, morrón, zanahoria y vino.', category: 'empanada', price: 3000 },
+    { id: 'vacio', name: 'Vacío', ingredients: 'Vacío, morrón, cebolla, zanahoria, ajo y vino.', category: 'empanada', price: 3000 },
+    { id: 'bondiola', name: 'Bondiola', ingredients: 'Bondiola de cerdo, morrón, cebolla, zanahoria y cerveza negra.', category: 'empanada', price: 3000 },
     { id: 'verdura', name: 'Verdura', description: 'Acelga o espinaca, salsa blanca y queso', ingredients: 'Acelga o espinaca, manteca, cebolla, morrón, harina, leche y queso cremoso.', category: 'empanada' },
-    { id: 'saltena', name: 'Salteñas', ingredients: 'Carne cortada a cuchillo, cebolla, morrón, papa, huevo y verdeo.', category: 'empanada' },
+    { id: 'saltena', name: 'Salteñas', ingredients: 'Carne cortada a cuchillo, cebolla, morrón, papa, huevo y verdeo.', category: 'empanada', price: 3000 },
     { id: 'salada', name: 'Saladas', ingredients: 'Carne molida, cebolla, morrón, huevo y aceitunas.', category: 'empanada' },
     { id: 'picante', name: 'Picantes', ingredients: 'Carne molida, cebolla, morrón, ají y ajo.', category: 'empanada' },
     { id: 'pollo', name: 'Pollo', ingredients: 'Pollo, cebolla, morrón y verdeo.', category: 'empanada' },
@@ -20,11 +20,11 @@
     { id: 'chorizo-pomarola', name: 'Chorizo a la pomarola', ingredients: 'Chorizo, cebolla, morrón, zanahoria y puré de tomate.', category: 'empanada' },
     { id: 'cheeseburger', name: 'Cheeseburger', ingredients: 'Carne molida, cebolla, bacon y cheddar.', category: 'empanada' },
     { id: 'arabe', name: 'Árabe', ingredients: 'Carne molida, morrón, cebolla, limón y puré de tomate.', category: 'empanada' },
-    { id: 'muzza', name: 'Muzzarella', ingredients: 'Muzzarella y orégano.', category: 'pizza', price: 10000 },
+    { id: 'muzza', name: 'Muzzarella', ingredients: 'Muzzarella y orégano.', category: 'pizza', price: 12000 },
     { id: 'napolitana', name: 'Napolitana', ingredients: 'Muzzarella, tomate y ajo.', category: 'pizza', price: 14000 },
     { id: 'especial', name: 'Especial', ingredients: 'Muzzarella, jamón y huevo.', category: 'pizza', price: 14000 },
     { id: 'huevo', name: 'Huevo', ingredients: 'Huevo y orégano.', category: 'pizza', price: 14000 },
-    { id: 'cuatro-quesos', name: '4 quesos', ingredients: 'Muzzarella, sardo, cremoso y roquefort.', category: 'pizza', price: 16000 },
+    { id: 'cuatro-quesos', name: '4 quesos', ingredients: 'Muzzarella, sardo, cremoso y roquefort.', category: 'pizza', price: 20000 },
     { id: 'fugazzeta', name: 'Fugazzeta', ingredients: 'Cebolla caramelizada y orégano.', category: 'pizza', price: 14000 },
     { id: 'pizza-roquefort', name: 'Roquefort', ingredients: 'Muzzarella y roquefort.', category: 'pizza', price: 16000 },
     { id: 'aquarius-manzana-500', name: 'Aquarius Manzana 500 ml', description: 'Botella de 500 ml', image: 'assets/aquarius-manzana-500.png', category: 'bebida', price: 2200 },
@@ -45,9 +45,37 @@
     { id: 'sprite-1500', name: 'Sprite 1,5 L', description: 'Botella de 1,5 L', image: 'assets/sprite-1500.png', category: 'bebida', price: 5000 },
     { id: 'sprite-2500', name: 'Sprite 2,5 L', description: 'Botella de 2,5 L', image: 'assets/sprite-2500.png', category: 'bebida', price: 6800 },
     { id: 'sprite-retornable-2000', name: 'Sprite retornable 2 L', description: 'Botella retornable de 2 L', image: 'assets/sprite-retornable-2000.png', category: 'bebida', price: 4900 },
-    { id: 'promo-pizzas-sprite', name: '2 pizzas + Sprite 1,5 L', description: '1 pizza Muzzarella + 1 pizza Especial + 1 Sprite de 1,5 L.', image: 'assets/promo-pizzas-sprite.jpg', category: 'promotion', price: 28000 }
+    { id: 'promo-pizzas-sprite', name: '2 pizzas + Sprite 1,5 L', description: '1 pizza Muzzarella + 1 pizza Especial + 1 Sprite de 1,5 L.', image: 'assets/promo-pizzas-sprite.jpg', category: 'promotion', price: 28000 },
+    { id: 'promo-pollo-dulces', name: '6 Pollo + 6 Dulces', description: 'Una docena: 6 empanadas de Pollo y 6 Dulces.', category: 'promotion', price: 22000 },
+    { id: 'promo-pollo-saladas', name: '6 Pollo + 6 Saladas', description: 'Una docena: 6 empanadas de Pollo y 6 Saladas.', category: 'promotion', price: 22000 }
   ];
   const money = value => new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(value);
+
+  // Prueba las combinaciones de docenas y medias docenas comunes y elige el menor total válido.
+  function priceDozens(standard, premium, config, requiredStandard = 0, requiredPremium = 0) {
+    let best = null;
+    const fullDozens = Math.floor((standard + premium) / 12);
+    for (let standardDozens = requiredStandard; standardDozens <= Math.floor(standard / 12); standardDozens++) {
+      const availableStandard = standard - standardDozens * 12;
+      for (let premiumDozens = requiredPremium; premiumDozens <= Math.floor((availableStandard + premium) / 12); premiumDozens++) {
+        if (standardDozens + premiumDozens !== fullDozens) continue;
+        if (premiumDozens > premium) continue;
+        const usedPremium = Math.min(premium, premiumDozens * 12);
+        const usedStandard = premiumDozens * 12 - usedPremium;
+        if (usedStandard > availableStandard) continue;
+        const remainingStandard = availableStandard - usedStandard;
+        const halfDozens = Math.floor(remainingStandard / 6);
+        const extrasStandard = remainingStandard - halfDozens * 6;
+        const extrasPremium = premium - usedPremium;
+        const total = standardDozens * config.dozenPrice + premiumDozens * config.premiumDozenPrice
+          + halfDozens * config.halfDozenPrice
+          + extrasStandard * config.unitPrice + extrasPremium * config.premiumUnitPrice;
+        const candidate = { standardDozens, premiumDozens, halfDozens, extrasStandard, extrasPremium, total };
+        if (!best || total < best.total || (total === best.total && standardDozens + premiumDozens > best.standardDozens + best.premiumDozens)) best = candidate;
+      }
+    }
+    return best;
+  }
 
   function calculate(cart, promo, delivery, config) {
     const items = products.map(p => ({
@@ -61,6 +89,10 @@
     const empanadas = items
       .filter(p => p.category === 'empanada')
       .reduce((sum, p) => sum + p.quantity, 0);
+    const premiumEmpanadas = items
+      .filter(p => p.category === 'empanada' && p.price === config.premiumUnitPrice)
+      .reduce((sum, p) => sum + p.quantity, 0);
+    const standardEmpanadas = empanadas - premiumEmpanadas;
 
     const pizzas = items
       .filter(p => p.category === 'pizza')
@@ -74,7 +106,7 @@
       .filter(p => p.category === 'promotion')
       .reduce((sum, p) => sum + p.price * p.quantity, 0);
 
-    const validPromos = ['half', 'half-combo', 'dozen', 'combo'];
+    const validPromos = ['half', 'dozen', 'premium-dozen'];
 
     const mode = validPromos.includes(promo)
       ? promo
@@ -84,26 +116,22 @@
           ? 'half'
           : 'units';
 
-    const isHalf = mode === 'half' || mode === 'half-combo';
+    const isHalf = mode === 'half';
     const promoTarget = isHalf ? 6 : 12;
-    const promoIncomplete = mode !== 'units' && empanadas < promoTarget;
+    const promoIncomplete = promo === 'dozen'
+      ? standardEmpanadas < 12
+      : promo === 'premium-dozen'
+        ? empanadas < 12 || premiumEmpanadas < 1
+        : promo === 'half' && standardEmpanadas < 6;
 
-    const halfDozens = isHalf ? Math.floor(empanadas / 6) : 0;
-
-    const dozens = mode === 'units' || isHalf
-      ? 0
-      : Math.floor(empanadas / 12);
-
-    const extras = empanadas - halfDozens * 6 - dozens * 12;
-
-    const halfPrice = mode === 'half-combo'
-      ? config.halfComboPrice
-      : config.halfDozenPrice;
-
-    const empanadaTotal =
-      halfDozens * halfPrice +
-      dozens * (mode === 'combo' ? config.comboPrice : config.dozenPrice) +
-      extras * config.unitPrice;
+    // Una promo elegida exige completar sus gustos; hasta entonces mostramos el mejor precio disponible.
+    const priced = priceDozens(standardEmpanadas, premiumEmpanadas, config,
+      promo === 'dozen' && !promoIncomplete ? 1 : 0,
+      promo === 'premium-dozen' && !promoIncomplete ? 1 : 0);
+    const { standardDozens, premiumDozens, halfDozens, extrasStandard, extrasPremium } = priced;
+    const empanadaTotal = priced.total;
+    const dozens = standardDozens + premiumDozens;
+    const extras = extrasStandard + extrasPremium;
 
     const shipping = items.length && delivery === 'delivery'
       ? config.deliveryPrice
@@ -112,6 +140,8 @@
     return {
       items,
       empanadas,
+      standardEmpanadas,
+      premiumEmpanadas,
       pizzas,
       beverages,
       promotions,
@@ -120,7 +150,11 @@
       promoIncomplete,
       halfDozens,
       dozens,
+      standardDozens,
+      premiumDozens,
       extras,
+      extrasStandard,
+      extrasPremium,
       empanadaTotal,
       shipping,
       quantity: items.reduce((n, p) => n + p.quantity, 0),
@@ -137,19 +171,13 @@
         .filter(p => p.category === 'empanada')
         .forEach(p => lines.push(`• ${p.quantity} × ${p.name}`));
       if (order.halfDozens) {
-        const halfLabel = order.mode === 'half-combo'
-          ? 'Media docena + Coca-Cola 600 ml'
-          : 'Media docena de empanadas';
-
-        const halfPrice = order.mode === 'half-combo'
-          ? config.halfComboPrice
-          : config.halfDozenPrice;
-
-        lines.push(`${order.halfDozens} × ${halfLabel}: ${money(order.halfDozens * halfPrice)}`);
+        lines.push(`${order.halfDozens} × Media docena de gustos comunes: ${money(order.halfDozens * config.halfDozenPrice)}`);
       }
-      if (order.dozens) lines.push(`${order.dozens} × ${order.mode === 'combo' ? 'Docena + Pritty de 2,25 L' : 'Docena de empanadas'}: ${money(order.dozens * (order.mode === 'combo' ? config.comboPrice : config.dozenPrice))}`);
-      if (order.extras) lines.push(`${order.extras} unidades a ${money(config.unitPrice)}: ${money(order.extras * config.unitPrice)}`);
-      lines.push(`Subtotal empanadas${order.mode === 'combo' || order.mode === 'half-combo' ? ' + bebida' : ''}: ${money(order.empanadaTotal)}`, '');
+      if (order.standardDozens) lines.push(`${order.standardDozens} × Docena de gustos comunes: ${money(order.standardDozens * config.dozenPrice)}`);
+      if (order.premiumDozens) lines.push(`${order.premiumDozens} × Docena con gustos especiales: ${money(order.premiumDozens * config.premiumDozenPrice)}`);
+      if (order.extrasStandard) lines.push(`${order.extrasStandard} empanadas comunes por unidad: ${money(order.extrasStandard * config.unitPrice)}`);
+      if (order.extrasPremium) lines.push(`${order.extrasPremium} empanadas especiales por unidad: ${money(order.extrasPremium * config.premiumUnitPrice)}`);
+      lines.push(`Subtotal empanadas: ${money(order.empanadaTotal)}`, '');
     }
     if (order.pizzas) { lines.push('*PIZZAS*'); order.items.filter(p => p.category === 'pizza').forEach(p => lines.push(`• ${p.quantity} × ${p.name}: ${money(p.quantity * p.price)}`)); lines.push(''); }
     if (order.beverages) { lines.push('*BEBIDAS*'); order.items.filter(p => p.category === 'bebida').forEach(p => lines.push(`• ${p.quantity} × ${p.name}: ${money(p.quantity * p.price)}`)); lines.push(''); }

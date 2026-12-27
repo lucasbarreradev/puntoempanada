@@ -73,54 +73,43 @@
     if (list) list.append(article);
   });
   function order() { return calculate(cart, promo, delivery, config); }
+  function promoIssue(current) {
+    if (!current.promoIncomplete) return '';
+    if (promo === 'half') return `La media docena requiere 6 empanadas comunes. Sumá ${6 - current.standardEmpanadas} más de esos gustos.`;
+    if (promo === 'dozen') return `La docena de $25.000 requiere 12 empanadas comunes. Sumá ${12 - current.standardEmpanadas} más de esos gustos.`;
+    if (promo === 'premium-dozen') return current.premiumEmpanadas
+      ? `La docena con gustos especiales requiere 12 empanadas. Sumá ${12 - current.empanadas} más.`
+      : 'Para la docena de $30.000 elegí al menos una empanada especial y completá 12 en total.';
+    return '';
+  }
   function render() {
     const current = order();
     products.forEach(p => { const item = $(`#product-${p.id}`), variants = variantsFor(p); if (!item) return; item.classList.toggle('selected', variants.some(variant => cart[variant.cartKey].quantity > 0)); variants.forEach(variant => { const quantity = cart[variant.cartKey].quantity, minus = item.querySelector(`[data-product="${variant.cartKey}"][data-change="-1"]`), plus = item.querySelector(`[data-product="${variant.cartKey}"][data-change="1"]`); if (!minus || !plus) return; minus.closest('.stepper').querySelector('output').value = quantity; minus.disabled = !quantity; plus.disabled = quantity >= 120; }); });
     $$('[name="promo"]').forEach(input => { input.checked = input.value === promo; });
     $('#promo-clear').hidden = promo === 'units';
     const target = current.promoTarget;
-    const missing = Math.max(0, target - current.empanadas);
-    const isHalf = current.mode === 'half' || current.mode === 'half-combo';
-    const completed = isHalf ? current.halfDozens : current.dozens;
-    $('#promo-progress').textContent =
-      current.empanadas < target
-        ? `${current.empanadas} de ${target} empanadas · ${missing === 1 ? 'falta 1' : 'faltan ' + missing} para completar ${target === 6 ? 'la media docena' : 'una docena'}`
-        : `${current.empanadas} empanadas · ${completed} ${target === 6
-          ? (completed === 1 ? 'media docena aplicada' : 'medias docenas aplicadas')
-          : (completed === 1 ? 'docena aplicada' : 'docenas aplicadas')
-        }${current.mode === 'combo' ? ' con Pritty' : current.mode === 'half-combo' ? ' con Coca-Cola' : ''}`;
-    $('#progress-fill').style.width = `${Math.min(100, current.empanadas / target * 100)}%`;
+    const progressCount = promo === 'half' || promo === 'dozen' ? current.standardEmpanadas : current.empanadas;
+    const missing = Math.max(0, target - progressCount);
+    const applied = [
+      current.halfDozens && `${current.halfDozens} media${current.halfDozens === 1 ? '' : 's'} docena${current.halfDozens === 1 ? '' : 's'} comunes`,
+      current.standardDozens && `${current.standardDozens} docena${current.standardDozens === 1 ? '' : 's'} comunes`,
+      current.premiumDozens && `${current.premiumDozens} docena${current.premiumDozens === 1 ? '' : 's'} con especiales`
+    ].filter(Boolean).join(' · ');
+    $('#promo-progress').textContent = current.promoIncomplete
+      ? promoIssue(current)
+      : progressCount < target
+        ? `${progressCount} de ${target} empanadas ${promo === 'half' || promo === 'dozen' ? 'comunes ' : ''}· ${missing === 1 ? 'falta 1' : 'faltan ' + missing} para completar ${target === 6 ? 'la media docena' : 'una docena'}`
+        : `${current.empanadas} empanadas · ${applied || 'precio por unidad'}`;
+    $('#progress-fill').style.width = `${Math.min(100, progressCount / target * 100)}%`;
     $('#nav-count').textContent = current.quantity; $('#cart-count').textContent = `${current.quantity} ${current.quantity === 1 ? 'producto' : 'productos'}`;
-    $('#cart-items').innerHTML = current.items.length ? current.items.map(p => `<div class="cart-row"><div><strong>${escape(p.name)}${p.category === 'pizza' ? ' · pizza' : p.category === 'bebida' ? ' · bebida' : p.category === 'promotion' ? ' · promo' : ''}</strong><small>${p.category === 'empanada' ? 'Empanada' : p.category === 'promotion' ? escape(p.description) : money(p.price) + ' cada una'}</small></div>${stepper(p, p.quantity, ' en tu pedido')}</div>`).join('') : '<div class="empty-cart"><div class="empty-icon" aria-hidden="true">＋</div><h3>Acá empieza un buen plan.</h3><p>Sumá tus favoritos del menú<br>y armá algo rico.</p></div>';
+    $('#cart-items').innerHTML = current.items.length ? current.items.map(p => `<div class="cart-row"><div><strong>${escape(p.name)}${p.category === 'pizza' ? ' · pizza' : p.category === 'bebida' ? ' · bebida' : p.category === 'promotion' ? ' · promo' : ''}</strong><small>${p.category === 'empanada' ? 'Empanada · ' + money(p.price || config.unitPrice) + ' por unidad' : p.category === 'promotion' ? escape(p.description) : money(p.price) + ' cada una'}</small></div>${stepper(p, p.quantity, ' en tu pedido')}</div>`).join('') : '<div class="empty-cart"><div class="empty-icon" aria-hidden="true">＋</div><h3>Acá empieza un buen plan.</h3><p>Sumá tus favoritos del menú<br>y armá algo rico.</p></div>';
     $('#cart-totals').hidden = !current.items.length;
     $('#clear-cart').disabled = !current.items.length || sending;
     const line = (label, value, extra = '') => `<div class="total-line ${extra}"><span>${label}</span><span>${value}</span></div>`;
-    $('#cart-totals').innerHTML = `<div class="totals">${current.halfDozens ? line(
-      `${current.halfDozens} × ${current.mode === 'half-combo' ? 'media docena + Coca-Cola 600 ml' : 'media docena sola'}`,
-      money(current.halfDozens * (current.mode === 'half-combo' ? config.halfComboPrice : config.halfDozenPrice))
-    ) : ''}${current.dozens ? line(`${current.dozens} × ${current.mode === 'combo' ? 'docena + Pritty 2,25 L' : 'docena'}`, money(current.dozens * (current.mode === 'combo' ? config.comboPrice : config.dozenPrice))) : ''}${current.extras ? line(`${current.extras} empanadas ${current.halfDozens || current.dozens ? 'extra' : 'por unidad'}`, money(current.extras * config.unitPrice)) : ''}${current.pizzas ? line('Pizzas', money(current.pizzas)) : ''}${current.beverages ? line('Bebidas', money(current.beverages)) : ''}${current.promotions ? line('Promociones', money(current.promotions)) : ''}${current.mode === 'dozen' && current.dozens ? line('Ahorrás con la docena', money(current.dozens * (12 * config.unitPrice - config.dozenPrice)), 'discount') : ''}${line('Envío', current.shipping ? money(current.shipping) : 'Sin costo')}<div class="total-line grand-total"><span>Total <small>ARS</small></span><strong>${money(current.total)}</strong></div></div>`;
+    $('#cart-totals').innerHTML = `<div class="totals">${current.halfDozens ? line(`${current.halfDozens} × media docena común`, money(current.halfDozens * config.halfDozenPrice)) : ''}${current.standardDozens ? line(`${current.standardDozens} × docena común`, money(current.standardDozens * config.dozenPrice)) : ''}${current.premiumDozens ? line(`${current.premiumDozens} × docena con especiales`, money(current.premiumDozens * config.premiumDozenPrice)) : ''}${current.extrasStandard ? line(`${current.extrasStandard} empanadas comunes por unidad`, money(current.extrasStandard * config.unitPrice)) : ''}${current.extrasPremium ? line(`${current.extrasPremium} empanadas especiales por unidad`, money(current.extrasPremium * config.premiumUnitPrice)) : ''}${current.pizzas ? line('Pizzas', money(current.pizzas)) : ''}${current.beverages ? line('Bebidas', money(current.beverages)) : ''}${current.promotions ? line('Promociones', money(current.promotions)) : ''}${line('Envío', current.shipping ? money(current.shipping) : 'Sin costo')}<div class="total-line grand-total"><span>Total <small>ARS</small></span><strong>${money(current.total)}</strong></div></div>`;
     $('#submit-order').disabled = !current.items.length || current.promoIncomplete || sending;
     $('#promo-checkout-note').hidden = !current.promoIncomplete;
-    $('#promo-checkout-note').hidden = !current.promoIncomplete;
-$('#promo-checkout-note').textContent = current.promoIncomplete
-  ? `Elegiste ${
-      promo === 'half'
-        ? 'media docena sola'
-        : promo === 'half-combo'
-          ? 'media docena + Coca-Cola 600 ml'
-          : promo === 'combo'
-            ? 'docena + Pritty'
-            : 'la docena'
-    }. Sumá ${
-      current.promoTarget - current.empanadas
-    } ${
-      current.promoTarget - current.empanadas === 1
-        ? 'empanada más'
-        : 'empanadas más'
-    } para poder pedir. El precio de la promo se aplica al completar las ${
-      current.promoTarget
-    }.`
-  : '';
+    $('#promo-checkout-note').textContent = promoIssue(current);
     $('#address-field').hidden = delivery !== 'delivery'; form.elements.address.required = delivery === 'delivery'; form.elements.address.disabled = delivery !== 'delivery';
     $('#pedido').hidden = !selectedCategory && !current.items.length;
     $('#mobile-cart').hidden = !current.items.length; $('#mobile-count').textContent = current.quantity; $('#mobile-total').textContent = money(current.total);
@@ -190,7 +179,7 @@ $('#promo-checkout-note').textContent = current.promoIncomplete
   form.addEventListener('submit', event => {
     event.preventDefault(); if (sending) return;
     const current = order(), customer = { name: form.elements.customer.value.trim(), address: form.elements.address.value.trim(), payment: form.elements.payment.value, notes: form.elements.notes.value.trim(), delivery };
-    const error = current.promoIncomplete ? `Completá las ${current.promoTarget} empanadas de tu promo: faltan ${current.promoTarget - current.empanadas}.` : !current.items.length ? 'Sumá algún producto para armar tu pedido.' : !customer.name ? 'Completá tu nombre.' : delivery === 'delivery' && !customer.address ? 'Completá tu dirección para el envío.' : !customer.payment ? 'Elegí cómo vas a abonar.' : '';
+    const error = current.promoIncomplete ? promoIssue(current) : !current.items.length ? 'Sumá algún producto para armar tu pedido.' : !customer.name ? 'Completá tu nombre.' : delivery === 'delivery' && !customer.address ? 'Completá tu dirección para el envío.' : !customer.payment ? 'Elegí cómo vas a abonar.' : '';
     $('#form-error').hidden = !error; $('#form-error').textContent = error; if (error) return;
     const signature = JSON.stringify({ items: current.items.map(p => [p.id, p.quantity]), promo, delivery, customer, total: current.total });
     const duplicate = lastSubmission?.signature === signature;

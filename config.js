@@ -3,9 +3,9 @@ window.PUNTO_CONFIG = Object.freeze({
   gaMeasurementId: 'G-8MY0C1L8SX',
   whatsapp: '5493537607178',
   unitPrice: 2500,
-  halfComboPrice: 15000,
+  premiumUnitPrice: 3000,
   halfDozenPrice: 13000,
   dozenPrice: 25000,
-  comboPrice: 28000,
+  premiumDozenPrice: 30000,
   deliveryPrice: 3500
 });
